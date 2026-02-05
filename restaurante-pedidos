@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Restaurante Sabor Caseiro</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  margin: 0;
+}
+
+header {
+  background: #d62828;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+section {
+  padding: 20px;
+}
+
+.item {
+  background: white;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+button {
+  background: #25d366;
+  border: none;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+#carrinho {
+  background: white;
+  padding: 15px;
+  border-radius: 5px;
+}
+
+select {
+  padding: 8px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.total {
+  font-weight: bold;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🍽️ Restaurante Sabor Caseiro</h1>
+  <p>Monte seu pedido</p>
+</header>
+
+<section>
+  <h2>Cardápio</h2>
+
+  <div class="item">
+    <span>Prato feito — R$ 18,00</span>
+    <button onclick="addItem('Prato feito', 18)">Adicionar</button>
+  </div>
+
+  <div class="item">
+    <span>Frango grelhado — R$ 16,00</span>
+    <button onclick="addItem('Frango grelhado', 16)">Adicionar</button>
+  </div>
+
+  <div class="item">
+    <span>Macarrão — R$ 15,00</span>
+    <button onclick="addItem('Macarrão', 15)">Adicionar</button>
+  </div>
+
+  <div class="item">
+    <span>Suco natural — R$ 5,00</span>
+    <button onclick="addItem('Suco natural', 5)">Adicionar</button>
+  </div>
+</section>
+
+<section id="carrinho">
+  <h2>🛒 Carrinho</h2>
+  <ul id="lista"></ul>
+
+  <p class="total">Total: R$ <span id="total">0</span></p>
+
+  <label>Forma de pagamento:</label>
+  <select id="pagamento">
+    <option>Dinheiro</option>
+    <option>Pix</option>
+    <option>Cartão</option>
+  </select>
+
+  <button style="margin-top:10px;" onclick="enviarPedido()">
+    Finalizar pedido
+  </button>
+</section>
+
+<script>
+let carrinho = [];
+let total = 0;
+
+function addItem(nome, preco) {
+  carrinho.push({nome, preco});
+  total += preco;
+  atualizarCarrinho();
+}
+
+function atualizarCarrinho() {
+  const lista = document.getElementById("lista");
+  lista.innerHTML = "";
+
+  carrinho.forEach(item => {
+    const li = document.createElement("li");
+    li.textContent = `${item.nome} - R$ ${item.preco}`;
+    lista.appendChild(li);
+  });
+
+  document.getElementById("total").textContent = total.toFixed(2);
+}
+
+function enviarPedido() {
+  if (carrinho.length === 0) {
+    alert("Carrinho vazio!");
+    return;
+  }
+
+  let mensagem = "🧾 Pedido:%0A";
+
+  carrinho.forEach(item => {
+    mensagem += `- ${item.nome} (R$ ${item.preco})%0A`;
+  });
+
+  mensagem += `%0ATotal: R$ ${total.toFixed(2)}`;
+  mensagem += `%0AForma de pagamento: ${document.getElementById("pagamento").value}`;
+
+  const telefone = "5599999999999"; // TROQUE PELO NÚMERO REAL
+  const url = `https://wa.me/${telefone}?text=${mensagem}`;
+
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
